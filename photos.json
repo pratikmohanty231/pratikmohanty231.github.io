@@ -13,13 +13,17 @@
       "id": "photo-2",
       "name": "Photograph 02",
       "src": "images/photo-02.jpeg",
-      "format": "jpeg"
+      "format": "jpeg",
+      "width": 1707,
+      "height": 2560
     },
     {
       "id": "photo-3",
       "name": "Photograph 03",
       "src": "images/photo-03.jpeg",
-      "format": "jpeg"
+      "format": "jpeg",
+      "width": 1707,
+      "height": 2560
     },
     {
       "id": "photo-4",
@@ -33,37 +37,49 @@
       "id": "photo-5",
       "name": "Photograph 05",
       "src": "images/photo-05.jpeg",
-      "format": "jpeg"
+      "format": "jpeg",
+      "width": 1707,
+      "height": 2560
     },
     {
       "id": "photo-6",
       "name": "Photograph 06",
       "src": "images/photo-06.jpeg",
-      "format": "jpeg"
+      "format": "jpeg",
+      "width": 1707,
+      "height": 2560
     },
     {
       "id": "photo-7",
       "name": "Photograph 07",
       "src": "images/photo-07.jpeg",
-      "format": "jpeg"
+      "format": "jpeg",
+      "width": 1707,
+      "height": 2560
     },
     {
       "id": "photo-8",
       "name": "Photograph 08",
       "src": "images/photo-08.jpeg",
-      "format": "jpeg"
+      "format": "jpeg",
+      "width": 1707,
+      "height": 2560
     },
     {
       "id": "photo-9",
       "name": "Photograph 09",
       "src": "images/photo-09.jpeg",
-      "format": "jpeg"
+      "format": "jpeg",
+      "width": 1707,
+      "height": 2560
     },
     {
       "id": "photo-10",
       "name": "Photograph 10",
       "src": "images/photo-10.jpeg",
-      "format": "jpeg"
+      "format": "jpeg",
+      "width": 1707,
+      "height": 2560
     },
     {
       "id": "photo-1",
@@ -72,6 +88,22 @@
       "format": "jpeg",
       "width": 1706,
       "height": 2274
+    },
+    {
+      "id": "photo-1798031206459-0",
+      "name": "DSC03005 (1)",
+      "src": "images/photo-1798031206459-0.jpg",
+      "width": 2281,
+      "height": 1710,
+      "format": "jpg"
+    },
+    {
+      "id": "photo-1798031212675-0",
+      "name": "DSC01341",
+      "src": "images/photo-1798031212675-0.jpg",
+      "width": 2560,
+      "height": 1707,
+      "format": "jpg"
     }
   ],
   "text": {
