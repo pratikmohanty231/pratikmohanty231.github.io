@@ -509,50 +509,14 @@ body.text-editing [data-edit-key]:focus{
 #heroImage{opacity:1}
 #heroImageNext{opacity:0}
 
-/* FINAL FIX — true full-viewport hero and orderly natural-ratio gallery */
-html, body { width:100%; min-width:0; overflow-x:hidden; }
-body > .wrap { max-width:none; width:100%; padding-left:0; padding-right:0; }
-header { width:100vw !important; max-width:none !important; }
-.hero {
-  width:100vw !important; max-width:none !important;
-  height:100svh !important; min-height:100svh !important; max-height:none !important;
-  margin-left:calc(50% - 50vw) !important; margin-right:calc(50% - 50vw) !important;
-  margin-top:-92px !important; padding-top:92px !important; overflow:hidden !important;
-}
-.hero-photo { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; }
-.hero-photo img {
-  position:absolute !important; inset:0 !important; display:block !important;
-  width:100% !important; height:100% !important; object-fit:cover !important;
-  object-position:center center !important;
-}
-.hero-copy { z-index:2; }
-#work, .about, .contact, footer { width:min(100% - 9vw, 1500px); margin-left:auto; margin-right:auto; }
-#gallery.grid {
-  display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-  grid-auto-flow:row !important; grid-auto-rows:auto !important;
-  align-items:start !important; gap:18px !important; columns:unset !important;
-}
-#gallery .tile {
-  display:block !important; position:relative !important; width:100% !important;
-  height:auto !important; min-height:0 !important; margin:0 !important;
-  grid-column:auto !important; grid-row:auto !important; aspect-ratio:auto !important;
-  overflow:hidden !important; align-self:start !important; break-inside:avoid !important;
-}
-#gallery .tile img {
-  display:block !important; position:static !important; width:100% !important;
-  height:auto !important; max-width:100% !important; max-height:none !important;
-  aspect-ratio:auto !important; object-fit:contain !important; object-position:center !important;
-}
-@media (max-width:760px) {
-  .hero {
-    width:100vw !important; height:100svh !important; min-height:100svh !important;
-    margin-left:calc(50% - 50vw) !important; margin-right:calc(50% - 50vw) !important;
-    margin-top:-62px !important; padding-top:62px !important;
-  }
-  #work, .about, .contact, footer { width:calc(100% - 36px); }
-  #gallery.grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
-}
-
+/* Full-screen hero and gap-free justified gallery */
+body{overflow-x:hidden}
+.hero,#gallery{width:100vw;margin-left:calc(50% - 50vw) !important;margin-right:0 !important}
+.hero{height:100vh !important;height:100svh !important}
+#gallery{display:flex !important;flex-direction:column;gap:4px;columns:auto !important}
+#gallery .gallery-row{display:flex;gap:4px;width:100%}
+#gallery .tile{display:block;flex-basis:0;min-width:0;width:auto;margin:0 !important;align-self:flex-start}
+#gallery .tile img{width:100%;height:100% !important;object-fit:cover !important}
 </style>
 </head>
 <body>
@@ -711,12 +675,17 @@ startHeroTimer();
 
 function render(){
  gallery.innerHTML='';
+ galleryTiles=[];
  if(!photos.length){gallery.innerHTML='<div class="empty">Your gallery is empty. Choose “Add photographs” to start building it again.</div>';return}
  photos.forEach((p,i)=>{
   const tile=document.createElement('article');
   tile.className='tile';
+  ratios.set(tile,p.width&&p.height?p.width/p.height:2/3);
   tile.draggable=true;tile.dataset.id=p.id;
-  const img=document.createElement('img');img.src=p.data;img.alt=p.name;img.loading=i<3?'eager':'lazy';img.addEventListener('click',()=>openLightbox(p));
+  const img=document.createElement('img');img.src=p.data;img.alt=p.name;img.loading=i<3?'eager':'lazy';img.addEventListener('load',()=>{
+   const ratio=img.naturalWidth/img.naturalHeight;
+   if(ratio&&Math.abs(ratio-ratios.get(tile))>.01){ratios.set(tile,ratio);layoutGallery()}
+  });img.addEventListener('click',()=>openLightbox(p));
   const num=document.createElement('span');num.className='num';num.textContent=String(i+1).padStart(2,'0');
   const actions=document.createElement('div');actions.className='actions';
   const up=button('↑','Move earlier',()=>move(i,-1));const down=button('↓','Move later',()=>move(i,1));
@@ -729,9 +698,36 @@ function render(){
   tile.addEventListener('drop',e=>{e.preventDefault();if(dragged!==null&&dragged!==i){const item=photos.splice(dragged,1)[0];photos.splice(i,0,item);persist();render()}dragged=null});
   gallery.append(tile);
  });
+ layoutGallery();
  observeGalleryTiles();
 }
-
+// Rows of equal height that always span the full width.
+// A landscape photo counts as 2 slots, a portrait as 1.
+const ratios=new WeakMap();
+let galleryTiles=[];
+const slotsPerRow=()=>window.innerWidth>760?4:2;
+function layoutGallery(){
+ const found=Array.from(gallery.querySelectorAll('.tile'));
+ if(found.length&&!gallery.querySelector('.gallery-row'))galleryTiles=found;
+ const max=slotsPerRow(), queue=[...galleryTiles], rows=[];
+ const slots=t=>ratios.get(t)>1?2:1;
+ while(queue.length){
+  const row=[];let used=0;
+  for(let i=0;i<queue.length&&used<max;){
+   if(used+slots(queue[i])<=max){used+=slots(queue[i]);row.push(queue.splice(i,1)[0])}else i++;
+  }
+  rows.push({row,used});
+ }
+ // A short last row would be oversized, so join it to the row above.
+ if(rows.length>1&&rows[rows.length-1].used<=max/2){const last=rows.pop();rows[rows.length-1].row.push(...last.row)}
+ gallery.replaceChildren(...rows.map(({row})=>{
+  const el=document.createElement('div');el.className='gallery-row';
+  row.forEach(t=>{const r=ratios.get(t);t.style.flexGrow=r*100;t.style.aspectRatio=r;el.append(t)});
+  return el;
+ }));
+}
+let lastSlots=slotsPerRow();
+window.addEventListener('resize',()=>{if(slotsPerRow()!==lastSlots){lastSlots=slotsPerRow();if(photos.length)layoutGallery()}});
 function button(label,title,fn){const b=document.createElement('button');b.className='action';b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',fn);return b}
 function move(i,d){const j=i+d;if(j<0||j>=photos.length)return;[photos[i],photos[j]]=[photos[j],photos[i]];persist();render()}
 function removePhoto(i){if(!confirm('Delete this photograph from the portfolio?'))return;photos.splice(i,1);persist();render()}
