@@ -508,6 +508,51 @@ body.text-editing [data-edit-key]:focus{
 }
 #heroImage{opacity:1}
 #heroImageNext{opacity:0}
+
+/* FINAL FIX — true full-viewport hero and orderly natural-ratio gallery */
+html, body { width:100%; min-width:0; overflow-x:hidden; }
+body > .wrap { max-width:none; width:100%; padding-left:0; padding-right:0; }
+header { width:100vw !important; max-width:none !important; }
+.hero {
+  width:100vw !important; max-width:none !important;
+  height:100svh !important; min-height:100svh !important; max-height:none !important;
+  margin-left:calc(50% - 50vw) !important; margin-right:calc(50% - 50vw) !important;
+  margin-top:-92px !important; padding-top:92px !important; overflow:hidden !important;
+}
+.hero-photo { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; }
+.hero-photo img {
+  position:absolute !important; inset:0 !important; display:block !important;
+  width:100% !important; height:100% !important; object-fit:cover !important;
+  object-position:center center !important;
+}
+.hero-copy { z-index:2; }
+#work, .about, .contact, footer { width:min(100% - 9vw, 1500px); margin-left:auto; margin-right:auto; }
+#gallery.grid {
+  display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  grid-auto-flow:row !important; grid-auto-rows:auto !important;
+  align-items:start !important; gap:18px !important; columns:unset !important;
+}
+#gallery .tile {
+  display:block !important; position:relative !important; width:100% !important;
+  height:auto !important; min-height:0 !important; margin:0 !important;
+  grid-column:auto !important; grid-row:auto !important; aspect-ratio:auto !important;
+  overflow:hidden !important; align-self:start !important; break-inside:avoid !important;
+}
+#gallery .tile img {
+  display:block !important; position:static !important; width:100% !important;
+  height:auto !important; max-width:100% !important; max-height:none !important;
+  aspect-ratio:auto !important; object-fit:contain !important; object-position:center !important;
+}
+@media (max-width:760px) {
+  .hero {
+    width:100vw !important; height:100svh !important; min-height:100svh !important;
+    margin-left:calc(50% - 50vw) !important; margin-right:calc(50% - 50vw) !important;
+    margin-top:-62px !important; padding-top:62px !important;
+  }
+  #work, .about, .contact, footer { width:calc(100% - 36px); }
+  #gallery.grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
+}
+
 </style>
 </head>
 <body>
@@ -669,18 +714,9 @@ function render(){
  if(!photos.length){gallery.innerHTML='<div class="empty">Your gallery is empty. Choose “Add photographs” to start building it again.</div>';return}
  photos.forEach((p,i)=>{
   const tile=document.createElement('article');
-  const desktopSpans=[8,4,5,7,4,6,4,8,4,5,7,4];
-  tile.className='tile gallery-span-'+desktopSpans[i%desktopSpans.length];
+  tile.className='tile';
   tile.draggable=true;tile.dataset.id=p.id;
-  const img=document.createElement('img');img.src=p.data;img.alt=p.name;img.loading=i<3?'eager':'lazy';img.addEventListener('load',()=>{
-   if(img.naturalWidth&&img.naturalHeight){
-    tile.style.aspectRatio=img.naturalWidth+'/'+img.naturalHeight;
-    if(window.innerWidth>760){
-     const rowHeight=8, gap=8, renderedHeight=img.getBoundingClientRect().height;
-     tile.style.gridRowEnd='span '+Math.max(1,Math.ceil((renderedHeight+gap)/(rowHeight+gap)));
-    }
-   }
-  });img.addEventListener('click',()=>openLightbox(p));
+  const img=document.createElement('img');img.src=p.data;img.alt=p.name;img.loading=i<3?'eager':'lazy';img.addEventListener('click',()=>openLightbox(p));
   const num=document.createElement('span');num.className='num';num.textContent=String(i+1).padStart(2,'0');
   const actions=document.createElement('div');actions.className='actions';
   const up=button('↑','Move earlier',()=>move(i,-1));const down=button('↓','Move later',()=>move(i,1));
@@ -695,17 +731,7 @@ function render(){
  });
  observeGalleryTiles();
 }
-window.addEventListener('resize',()=>{
- const desktop=window.innerWidth>760;
- document.querySelectorAll('#gallery .tile').forEach(tile=>{
-  if(!desktop){tile.style.gridRowEnd='';return}
-  const img=tile.querySelector('img');
-  if(img&&img.complete&&img.naturalWidth){
-   const renderedHeight=img.getBoundingClientRect().height;
-   tile.style.gridRowEnd='span '+Math.max(1,Math.ceil((renderedHeight+8)/16));
-  }
- });
-});
+
 function button(label,title,fn){const b=document.createElement('button');b.className='action';b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',fn);return b}
 function move(i,d){const j=i+d;if(j<0||j>=photos.length)return;[photos[i],photos[j]]=[photos[j],photos[i]];persist();render()}
 function removePhoto(i){if(!confirm('Delete this photograph from the portfolio?'))return;photos.splice(i,1);persist();render()}
