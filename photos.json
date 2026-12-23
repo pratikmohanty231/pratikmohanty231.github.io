@@ -5,7 +5,9 @@
       "id": "photo-1",
       "name": "Photograph 01",
       "src": "images/photo-01.jpeg",
-      "format": "jpeg"
+      "format": "jpeg",
+      "width": 1706,
+      "height": 2274
     },
     {
       "id": "photo-2",
@@ -23,7 +25,9 @@
       "id": "photo-4",
       "name": "Photograph 04",
       "src": "images/photo-04.jpeg",
-      "format": "jpeg"
+      "format": "jpeg",
+      "width": 2560,
+      "height": 1708
     },
     {
       "id": "photo-5",
@@ -60,6 +64,37 @@
       "name": "Photograph 10",
       "src": "images/photo-10.jpeg",
       "format": "jpeg"
+    },
+    {
+      "id": "photo-1798030008295-0",
+      "name": "DSC03989 (1)",
+      "src": "images/photo-1798030008295-0.jpg",
+      "width": 1707,
+      "height": 2560,
+      "format": "jpg"
     }
-  ]
+  ],
+  "text": {
+    "brand": "PRATIK MOHANTY<small>Photography · Aarhus, Denmark</small>",
+    "nav-work": "Work",
+    "nav-about": "About",
+    "nav-contact": "Contact",
+    "nav-instagram": "Instagram ↗",
+    "hero-kicker": "Photography / Visual journal",
+    "hero-title": "Places, people<br>&amp; passing light.",
+    "hero-intro": "A collection of moments, places and details — seen through my lens.",
+    "about-kicker": "A little about me",
+    "about-title": "Looking closer.",
+    "about-body": "I’m Pratik, a photographer drawn to the quiet character of everyday places — warm light, city streets, passing people and the small details that make a moment feel like a memory.",
+    "contact-kicker": "Have something in mind?",
+    "contact-title": "Let’s talk about your next story.",
+    "contact-body": "For collaborations, photography projects or just to say hello.<br><a href=\"https://www.instagram.com/pratikmohanty231/\" target=\"_blank\" rel=\"noopener\">Get in touch on Instagram ↗</a>",
+    "footer-name": "Pratik Mohanty",
+    "footer-handle": "@pratikmohanty231 ↗",
+    "footer-place": "Photography · Aarhus, Denmark"
+  },
+  "fonts": {
+    "heading": "DM Serif Display",
+    "body": "Manrope"
+  }
 }
