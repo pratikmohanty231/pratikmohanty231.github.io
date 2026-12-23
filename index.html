@@ -539,6 +539,12 @@ body.admin #gallery .tile img{object-fit:contain !important;cursor:move}
 /* Admin grid: strict order, so the + tile is always last */
 body.admin #gallery{grid-auto-flow:row;grid-auto-rows:240px}
 body.admin #gallery > *{grid-column:auto !important;grid-row:auto !important;margin:0 !important}
+/* Hero text spacing: label, headline and intro must never overlap */
+.hero-copy .kicker{top:0 !important;margin:0 0 18px !important}
+.hero-copy h1{margin:0 0 22px !important}
+.hero-indicators{flex-wrap:wrap;max-width:52vw}
+.adm-bar{flex-wrap:wrap}
+.adm-bar select{width:100%;background:#222;color:#fff;border:1px solid #777;padding:6px}
 </style>
 </head>
 <body>
@@ -547,7 +553,7 @@ body.admin #gallery > *{grid-column:auto !important;grid-row:auto !important;mar
 <main>
 <section class="hero">
 <div class="hero-photo" aria-roledescription="carousel" aria-label="Featured photography">
-<img id="heroImage" alt="Featured photograph" fetchpriority="high">
+<img id="heroImage" alt="" fetchpriority="high">
 <img id="heroImageNext" alt="" aria-hidden="true" fetchpriority="low">
 <div class="hero-indicators" role="group" aria-label="Choose featured photograph">
 <button class="hero-indicator is-active" type="button" aria-label="Show featured photograph 1" aria-pressed="true" data-slide="0"></button>
@@ -607,16 +613,32 @@ function observeGalleryTiles(){
 let heroSlideIndex = 0;
 let heroTimer = null;
 const heroSlides=[0,1,2];
-const heroDots = Array.from(document.querySelectorAll('.hero-indicator'));
+let heroDots=[];
 const heroIsMobile = () => window.matchMedia('(max-width: 760px)').matches;
 
 let visibleHeroImage = heroImage;
 
+// A photo's category decides which carousel shows it. Until you choose, shape decides.
+const category=p=>p.hero||((p.width||2)>(p.height||3)?'desktop':'mobile');
+function heroList(){
+ const mode=heroIsMobile()?'mobile':'desktop';
+ const list=photos.filter(p=>category(p)===mode||category(p)==='both');
+ return list.length?list:photos.slice(0,1);
+}
+function buildDots(n){
+ if(heroDots.length===n)return;
+ heroDots=Array.from({length:n},(_,i)=>{
+  const d=document.createElement('button');d.type='button';d.className='hero-indicator';d.setAttribute('aria-label','Show photo '+(i+1));
+  d.onclick=()=>{paintHero(i);startHeroTimer()};return d;
+ });
+ document.querySelector('.hero-indicators').replaceChildren(...heroDots);
+}
 function paintHero(index){
- if(!photos.length) return;
+ const heroSlides=heroList();
+ buildDots(heroSlides.length);
+ if(!heroSlides.length) return;
  heroSlideIndex = (index + heroSlides.length) % heroSlides.length;
- const id = ((site&&site.hero)||DEFAULT_HERO)[heroSlideIndex][heroIsMobile()?1:0];
- const selected = photos.find(p=>p.id===id) || photos[heroSlideIndex] || photos[0];
+ const selected = heroSlides[heroSlideIndex];
  const incoming = visibleHeroImage === heroImage ? heroImageNext : heroImage;
  const outgoing = visibleHeroImage;
  const nextSrc = selected?.data || '';
@@ -628,7 +650,7 @@ function paintHero(index){
   incoming.src = nextSrc;
   incoming.style.opacity = '1';
   outgoing.style.opacity = '0';
-  incoming.alt = `Featured photograph ${heroSlideIndex+1}`;
+  incoming.alt = '';
   visibleHeroImage = incoming;
  };
  preload.onerror = () => {
@@ -656,9 +678,6 @@ function startHeroTimer(){
  }
 }
 
-heroDots.forEach((dot,i)=>{
- dot.addEventListener('click',()=>{paintHero(i);startHeroTimer();});
-});
 const heroRoot=document.querySelector('.hero-photo');
 if(heroRoot && !heroRoot.dataset.carouselBound){
  heroRoot.addEventListener('mouseenter',stopHeroTimer);
@@ -757,6 +776,9 @@ function applySite(json){
  headingFontSelect.value=f.heading||'DM Serif Display';bodyFontSelect.value=f.body||'Manrope';
  applyFonts(headingFontSelect.value,bodyFontSelect.value);
  render();paintHero(heroSlideIndex);
+ // Photos saved without dimensions: measure them so shape can pick the carousel.
+ const todo=photos.filter(p=>!p.width);
+ Promise.all(todo.map(p=>{const i=new Image();i.src=p.data;return i.decode().then(()=>{p.width=i.naturalWidth;p.height=i.naturalHeight}).catch(()=>{})})).then(()=>{if(todo.length){render();paintHero(0)}});
 }
 const changed=()=>{dirty=true;say('Unpublished changes')};
 const say=m=>document.getElementById('admStatus').textContent=m;
@@ -769,6 +791,10 @@ function adminTile(tile,i){
  const bar=document.createElement('div');bar.className='adm-bar';
  [['←',()=>move(i,i-1)],['→',()=>move(i,i+1)],['Delete',()=>{if(confirm('Delete this photo? It is removed from GitHub when you publish.')){photos.splice(i,1);changed();render()}}]].forEach(([label,fn])=>{
   const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;bar.append(b)});
+ const pick=document.createElement('select');pick.setAttribute('aria-label','Carousel category');
+ [['desktop','Desktop carousel'],['mobile','Mobile carousel'],['both','Both'],['none','Gallery only']].forEach(([v,t])=>pick.add(new Option(t,v)));
+ pick.value=category(photos[i]);pick.onchange=()=>{photos[i].hero=pick.value;changed();paintHero(0)};
+ bar.prepend(pick);
  tile.append(bar);
  tile.ondragstart=e=>{dragged=i;e.dataTransfer.setData('text','')};
  tile.ondragover=e=>e.preventDefault();
