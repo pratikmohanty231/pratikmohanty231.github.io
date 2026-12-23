@@ -18,20 +18,20 @@
       "height": 2560
     },
     {
-      "id": "photo-3",
-      "name": "Photograph 03",
-      "src": "images/photo-03.jpeg",
-      "format": "jpeg",
-      "width": 1707,
-      "height": 2560
-    },
-    {
       "id": "photo-4",
       "name": "Photograph 04",
       "src": "images/photo-04.jpeg",
       "format": "jpeg",
       "width": 2560,
       "height": 1708
+    },
+    {
+      "id": "photo-3",
+      "name": "Photograph 03",
+      "src": "images/photo-03.jpeg",
+      "format": "jpeg",
+      "width": 1707,
+      "height": 2560
     },
     {
       "id": "photo-5",
@@ -56,6 +56,14 @@
       "format": "jpeg",
       "width": 1707,
       "height": 2560
+    },
+    {
+      "id": "photo-1798031206459-0",
+      "name": "DSC03005 (1)",
+      "src": "images/photo-1798031206459-0.jpg",
+      "width": 2281,
+      "height": 1710,
+      "format": "jpg"
     },
     {
       "id": "photo-8",
@@ -88,14 +96,6 @@
       "format": "jpeg",
       "width": 1706,
       "height": 2274
-    },
-    {
-      "id": "photo-1798031206459-0",
-      "name": "DSC03005 (1)",
-      "src": "images/photo-1798031206459-0.jpg",
-      "width": 2281,
-      "height": 1710,
-      "format": "jpg"
     },
     {
       "id": "photo-1798031212675-0",
