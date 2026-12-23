@@ -545,6 +545,8 @@ body.admin #gallery > *{grid-column:auto !important;grid-row:auto !important;mar
 .hero-indicators{flex-wrap:wrap;max-width:52vw}
 .adm-bar{flex-wrap:wrap}
 .adm-bar select{width:100%;background:#222;color:#fff;border:1px solid #777;padding:6px}
+/* Discourage saving photos (visitors only) */
+body:not(.admin) img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -899,5 +901,10 @@ function openLogin(){
 window.addEventListener('hashchange',openLogin);
 applySite({photos:original.map(p=>({...p,src:p.data}))});
 fetch('photos.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!isAdmin)applySite(j)}).catch(()=>{}).finally(openLogin);
+</script>
+<script>
+['contextmenu','dragstart'].forEach(type=>document.addEventListener(type,e=>{
+ if(!document.body.classList.contains('admin')&&e.target.closest('img,.hero,#gallery,#lightbox'))e.preventDefault();
+}));
 </script>
 </body></html>
