@@ -523,11 +523,24 @@ body{overflow-x:hidden}
  #gallery .tile{opacity:0;transform:translateY(90px) scale(.96);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--delay,0ms)}
  #gallery .tile.is-visible{opacity:1;transform:none}
 }
+
+/* Admin mode */
+.adm-box{position:fixed;z-index:30;top:50%;left:50%;transform:translate(-50%,-50%);width:min(360px,92vw);display:grid;gap:10px;background:#171716;border:1px solid #5a5851;padding:22px}
+.adm-box input,.adm-panel select{background:#10100f;color:var(--ink);border:1px solid #5a5851;padding:10px;font-size:14px}
+.adm-panel{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#171716;padding:10px}
+body.admin{padding-bottom:110px}
+body.admin [data-edit-key]{outline:1px dashed #d9b77d;outline-offset:4px;cursor:text}
+body.admin #gallery{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;padding:8px}
+body.admin #gallery .tile{opacity:1;transform:none;width:auto;height:240px;align-self:stretch;cursor:move;transition:none}
+body.admin #gallery .tile img{object-fit:contain !important;cursor:move}
+.adm-bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;padding:6px;background:#000b}
+.adm-bar button{background:#222;color:#fff;border:1px solid #777;padding:7px 12px;cursor:pointer}
+.adm-add{height:240px;font-size:56px;color:var(--ink);background:transparent;border:1px dashed #d9b77d;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><a class="brand" href="#" data-edit-key="brand">PRATIK MOHANTY<small>Photography · Aarhus, Denmark</small></a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://www.instagram.com/pratikmohanty231/" target="_blank" rel="noopener">Instagram ↗</a></nav></header>
+<header><a class="brand" href="#" data-edit-key="brand">PRATIK MOHANTY<small>Photography · Aarhus, Denmark</small></a><nav><a href="#work" data-edit-key="nav-work">Work</a><a href="#about" data-edit-key="nav-about">About</a><a href="#contact" data-edit-key="nav-contact">Contact</a><a href="https://www.instagram.com/pratikmohanty231/" target="_blank" rel="noopener" data-edit-key="nav-instagram">Instagram ↗</a></nav></header>
 <main>
 <section class="hero">
 <div class="hero-photo" aria-roledescription="carousel" aria-label="Featured photography">
@@ -544,30 +557,14 @@ body{overflow-x:hidden}
 </section>
 <section id="work">
 
-<div class="toolbar"><button class="btn primary" id="addBtn">＋ Add photographs</button><button class="btn" id="resetBtn">Restore original set</button><button class="btn" id="editTextBtn" type="button">Edit text</button>
-<div class="font-controls" id="fontControls" hidden aria-label="Typography settings">
-  <label>Heading font
-    <select id="headingFontSelect">
-      <option value="Playfair Display">Playfair Display — elegant editorial</option>
-      <option value="Cormorant Garamond">Cormorant Garamond — refined, high contrast</option>
-      <option value="Libre Baskerville">Libre Baskerville — classic</option>
-      <option value="Lora">Lora — warm and literary</option>
-      <option value="DM Serif Display">DM Serif Display — bold editorial</option>
-      <option value="Bodoni Moda">Bodoni Moda — fashion magazine</option>
-    </select>
-  </label>
-  <label>Body font
-    <select id="bodyFontSelect">
-      <option value="DM Sans">DM Sans — clean and modern</option>
-      <option value="Inter">Inter — minimal and crisp</option>
-      <option value="Manrope">Manrope — contemporary</option>
-      <option value="Montserrat">Montserrat — geometric</option>
-      <option value="Raleway">Raleway — refined and airy</option>
-      <option value="Source Sans 3">Source Sans 3 — understated</option>
-    </select>
-  </label>
-</div>
-<button class="btn" id="saveTextBtn" type="button" hidden>Save text</button><button class="btn" id="cancelTextBtn" type="button" hidden>Cancel</button><span class="hint">Hover a photo for controls · drag to reorder</span><input id="fileInput" type="file" accept="image/*" multiple></div>
+<div id="admLogin" class="adm-box" hidden><strong>Admin sign in</strong>
+<input id="admRepo" placeholder="username/repository"><input id="admBranch" value="main" placeholder="branch"><input id="admToken" type="password" placeholder="GitHub access token">
+<button class="btn primary" id="admSignIn" type="button">Sign in</button><span id="admError"></span></div>
+<div id="admPanel" class="adm-panel" hidden><span id="admStatus" role="status"></span>
+<select id="headingFontSelect" aria-label="Heading font"><option>Playfair Display</option><option>Cormorant Garamond</option><option>Libre Baskerville</option><option>Lora</option><option>DM Serif Display</option><option>Bodoni Moda</option></select>
+<select id="bodyFontSelect" aria-label="Body font"><option>DM Sans</option><option>Inter</option><option>Manrope</option><option>Montserrat</option><option>Raleway</option><option>Source Sans 3</option></select>
+<button class="btn primary" id="admPublish" type="button">Publish</button><button class="btn" id="admExit" type="button">Exit</button></div>
+<input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple>
 <div class="grid" id="gallery"></div>
 </section>
 <section class="about" id="about"><div><div class="kicker" data-edit-key="about-kicker">A little about me</div><h2 style="margin-top:20px" data-edit-key="about-title">Looking closer.</h2></div><p data-edit-key="about-body">I’m Pratik, a photographer drawn to the quiet character of everyday places — warm light, city streets, passing people and the small details that make a moment feel like a memory.</p></section> 
@@ -576,7 +573,7 @@ body{overflow-x:hidden}
 <div class="contact-copy" data-edit-key="contact-body">For collaborations, photography projects or just to say hello.<br><a href="https://www.instagram.com/pratikmohanty231/" target="_blank" rel="noopener">Get in touch on Instagram ↗</a></div>
 </section>
 </main>
-<footer><span>© <span id="year"></span> Pratik Mohanty</span><a href="https://www.instagram.com/pratikmohanty231/" target="_blank" rel="noopener">@pratikmohanty231 ↗</a><span>Photography · Aarhus, Denmark</span></footer>
+<footer><span>© <span id="year"></span> <span data-edit-key="footer-name">Pratik Mohanty</span></span><a href="https://www.instagram.com/pratikmohanty231/" target="_blank" rel="noopener" data-edit-key="footer-handle">@pratikmohanty231 ↗</a><span data-edit-key="footer-place">Photography · Aarhus, Denmark</span></footer>
 </div>
 <div id="lightbox"><button class="btn" id="closeLightbox">Close ✕</button><img alt="Expanded photograph"></div>
 <script>
@@ -585,7 +582,7 @@ let photos = original.map(p=>({...p}));
 const gallery=document.getElementById('gallery'), fileInput=document.getElementById('fileInput');
 const heroImage=document.getElementById('heroImage'), heroImageNext=document.getElementById('heroImageNext'), count=document.getElementById('count');
 let dragged=null;
-function persist(){try{localStorage.setItem('pratikPortfolioPhotos',JSON.stringify(photos))}catch(e){}}
+
 
 
 let galleryRevealObserver=null;
@@ -606,11 +603,7 @@ function observeGalleryTiles(){
 
 let heroSlideIndex = 0;
 let heroTimer = null;
-const heroSlides = [
- {desktop:2, mobile:0},
- {desktop:8, mobile:5},
- {desktop:9, mobile:9}
-];
+const heroSlides=[0,1,2];
 const heroDots = Array.from(document.querySelectorAll('.hero-indicator'));
 const heroIsMobile = () => window.matchMedia('(max-width: 760px)').matches;
 
@@ -619,9 +612,8 @@ let visibleHeroImage = heroImage;
 function paintHero(index){
  if(!photos.length) return;
  heroSlideIndex = (index + heroSlides.length) % heroSlides.length;
- const pair = heroSlides[heroSlideIndex];
- const photoIndex = heroIsMobile() ? pair.mobile : pair.desktop;
- const selected = photos[photoIndex] || photos[0];
+ const id = ((site&&site.hero)||DEFAULT_HERO)[heroSlideIndex][heroIsMobile()?1:0];
+ const selected = photos.find(p=>p.id===id) || photos[heroSlideIndex] || photos[0];
  const incoming = visibleHeroImage === heroImage ? heroImageNext : heroImage;
  const outgoing = visibleHeroImage;
  const nextSrc = selected?.data || '';
@@ -676,43 +668,31 @@ if(!window.__heroViewportListener){
  window.addEventListener('resize',()=>paintHero(heroSlideIndex),{passive:true});
  window.__heroViewportListener=true;
 }
-paintHero(heroSlideIndex);
 startHeroTimer();
 
+const ratios=new WeakMap();
+let galleryTiles=[];
 function render(){
- gallery.innerHTML='';
- galleryTiles=[];
- if(!photos.length){gallery.innerHTML='<div class="empty">Your gallery is empty. Choose “Add photographs” to start building it again.</div>';return}
+ gallery.innerHTML='';galleryTiles=[];
  photos.forEach((p,i)=>{
-  const tile=document.createElement('article');
-  tile.className='tile';
+  const tile=document.createElement('article');tile.className='tile';tile.dataset.id=p.id;
   ratios.set(tile,p.width&&p.height?p.width/p.height:2/3);
-  tile.draggable=true;tile.dataset.id=p.id;
-  const img=document.createElement('img');img.src=p.data;img.alt=p.name;img.loading=i<3?'eager':'lazy';img.addEventListener('load',()=>{
-   const ratio=img.naturalWidth/img.naturalHeight;
-   if(ratio&&Math.abs(ratio-ratios.get(tile))>.01){ratios.set(tile,ratio);layoutGallery()}
-  });img.addEventListener('click',()=>openLightbox(p));
-  const num=document.createElement('span');num.className='num';num.textContent=String(i+1).padStart(2,'0');
-  const actions=document.createElement('div');actions.className='actions';
-  const up=button('↑','Move earlier',()=>move(i,-1));const down=button('↓','Move later',()=>move(i,1));
-  const replace=button('Edit','Edit / replace photo',()=>replacePhoto(i));const del=button('×','Delete photo',()=>removePhoto(i));
-  up.disabled=i===0;down.disabled=i===photos.length-1;actions.append(up,down,replace,del);
-  const caption=document.createElement('div');caption.className='tile-caption';caption.textContent=p.name||'Untitled frame';
-  tile.append(img,num,actions,caption);
-  tile.addEventListener('dragstart',e=>{dragged=i;e.dataTransfer.effectAllowed='move'});
-  tile.addEventListener('dragover',e=>e.preventDefault());
-  tile.addEventListener('drop',e=>{e.preventDefault();if(dragged!==null&&dragged!==i){const item=photos.splice(dragged,1)[0];photos.splice(i,0,item);persist();render()}dragged=null});
-  gallery.append(tile);
+  const img=document.createElement('img');img.src=p.data;img.alt=p.name;img.loading=i<3?'eager':'lazy';
+  img.onload=()=>{const r=img.naturalWidth/img.naturalHeight;if(r&&Math.abs(r-ratios.get(tile))>.01){ratios.set(tile,r);p.width=img.naturalWidth;p.height=img.naturalHeight;if(!isAdmin)layoutGallery()}};
+  img.onclick=()=>{if(!isAdmin)openLightbox(p)};
+  tile.append(img);if(isAdmin)adminTile(tile,i);gallery.append(tile);
  });
- layoutGallery();
- observeGalleryTiles();
+ if(isAdmin){
+  const plus=document.createElement('button');plus.type='button';plus.className='adm-add';plus.textContent='+';
+  plus.setAttribute('aria-label','Upload photos');plus.onclick=()=>fileInput.click();gallery.append(plus);return;
+ }
+ layoutGallery();observeGalleryTiles();
 }
 // Rows of equal height that always span the full width.
 // A landscape photo counts as 2 slots, a portrait as 1.
-const ratios=new WeakMap();
-let galleryTiles=[];
 const slotsPerRow=()=>window.innerWidth>760?4:2;
 function layoutGallery(){
+ if(isAdmin)return;
  const found=Array.from(gallery.querySelectorAll('.tile'));
  if(found.length&&!gallery.querySelector('.gallery-row'))galleryTiles=found;
  const max=slotsPerRow(), queue=[...galleryTiles], rows=[];
@@ -734,29 +714,9 @@ function layoutGallery(){
 }
 let lastSlots=slotsPerRow();
 window.addEventListener('resize',()=>{if(slotsPerRow()!==lastSlots){lastSlots=slotsPerRow();if(photos.length)layoutGallery()}});
-function button(label,title,fn){const b=document.createElement('button');b.className='action';b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',fn);return b}
-function move(i,d){const j=i+d;if(j<0||j>=photos.length)return;[photos[i],photos[j]]=[photos[j],photos[i]];persist();render()}
-function removePhoto(i){if(!confirm('Delete this photograph from the portfolio?'))return;photos.splice(i,1);persist();render()}
-function replacePhoto(i){fileInput.dataset.replaceIndex=i;fileInput.click()}
-document.getElementById('addBtn').onclick=()=>{delete fileInput.dataset.replaceIndex;fileInput.click()};
-fileInput.onchange=async e=>{
- const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));
- for(const file of files){const data=await readFile(file);const idx=fileInput.dataset.replaceIndex;
-  if(idx!==undefined){photos[Number(idx)]={id:'photo-'+Date.now(),name:file.name.replace(/\.[^.]+$/,''),data};delete fileInput.dataset.replaceIndex}
-  else photos.push({id:'photo-'+Date.now()+'-'+Math.random().toString(16).slice(2),name:file.name.replace(/\.[^.]+$/,''),data});
- }
- persist();render();fileInput.value='';
-};
-function readFile(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
-document.getElementById('resetBtn').onclick=()=>{if(confirm('Restore the original 10 photographs? Your added photos and changes will be replaced.')){photos=original.map(p=>({...p}));persist();render()}};
 const lightbox=document.getElementById('lightbox');function openLightbox(p){lightbox.querySelector('img').src=p.data;lightbox.classList.add('open')}
 document.getElementById('closeLightbox').onclick=()=>lightbox.classList.remove('open');lightbox.onclick=e=>{if(e.target===lightbox)lightbox.classList.remove('open')};
 document.getElementById('year').textContent=new Date().getFullYear();
-try{const saved=localStorage.getItem('pratikPortfolioPhotos');if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))photos=parsed}}catch(e){}
-render();
-
-
-const fontControls=document.getElementById('fontControls');
 const headingFontSelect=document.getElementById('headingFontSelect');
 const bodyFontSelect=document.getElementById('bodyFontSelect');
 const fontPairs={
@@ -782,71 +742,130 @@ function applyFonts(head,body){
  document.body.style.fontFamily=text;
  document.querySelectorAll('nav,.btn,.font-controls select').forEach(el=>el.style.fontFamily=text);
 }
-function restoreFonts(){
- try{
-  const f=JSON.parse(localStorage.getItem('pratikPortfolioFonts')||'{}');
-  headingFontSelect.value=f.heading||'DM Serif Display';
-  bodyFontSelect.value=f.body||'Manrope';
- }catch(e){}
+// ---------- Content: everything published lives in photos.json and images/ ----------
+const DEFAULT_HERO=[['photo-3','photo-1'],['photo-9','photo-6'],['photo-10','photo-10']];
+const textEls=()=>Array.from(document.querySelectorAll('[data-edit-key]'));
+let site={version:1}, isAdmin=false, gh=null, loadedSha=null, dirty=false;
+function applySite(json){
+ site=json;
+ photos=json.photos.map(p=>({...p,data:p.src}));
+ textEls().forEach(el=>{const t=json.text&&json.text[el.dataset.editKey];if(typeof t==='string')el.innerHTML=t});
+ const f=json.fonts||{};
+ headingFontSelect.value=f.heading||'DM Serif Display';bodyFontSelect.value=f.body||'Manrope';
  applyFonts(headingFontSelect.value,bodyFontSelect.value);
- if(!localStorage.getItem('pratikPortfolioFonts')){
-  localStorage.setItem('pratikPortfolioFonts',JSON.stringify({heading:headingFontSelect.value,body:bodyFontSelect.value}));
+ render();paintHero(heroSlideIndex);
+}
+const changed=()=>{dirty=true;say('Unpublished changes')};
+const say=m=>document.getElementById('admStatus').textContent=m;
+window.addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+[headingFontSelect,bodyFontSelect].forEach(s=>s.onchange=()=>{applyFonts(headingFontSelect.value,bodyFontSelect.value);changed()});
+
+// ---------- Admin tiles ----------
+function adminTile(tile,i){
+ tile.draggable=true;
+ const bar=document.createElement('div');bar.className='adm-bar';
+ [['←',()=>move(i,i-1)],['→',()=>move(i,i+1)],['Delete',()=>{if(confirm('Delete this photo? It is removed from GitHub when you publish.')){photos.splice(i,1);changed();render()}}]].forEach(([label,fn])=>{
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;bar.append(b)});
+ tile.append(bar);
+ tile.ondragstart=e=>{dragged=i;e.dataTransfer.setData('text','')};
+ tile.ondragover=e=>e.preventDefault();
+ tile.ondrop=e=>{e.preventDefault();if(dragged!==null)move(dragged,i);dragged=null};
+}
+function move(from,to){
+ if(to<0||to>=photos.length||from===to)return;
+ photos.splice(to,0,photos.splice(from,1)[0]);changed();render();
+}
+
+fileInput.onchange=async()=>{
+ const types={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif'};
+ let n=0,skipped=[];
+ for(const file of fileInput.files){
+  if(!types[file.type]||file.size>50e6){skipped.push(file.name);continue}
+  const preview=URL.createObjectURL(file), img=new Image();img.src=preview;
+  try{await img.decode()}catch(e){skipped.push(file.name);continue}
+  const id='photo-'+Date.now()+'-'+(n++);
+  photos.push({id,name:file.name.replace(/\.[^.]+$/,''),src:'images/'+id+'.'+types[file.type],data:preview,file,width:img.naturalWidth,height:img.naturalHeight});
  }
-}
-function saveFonts(){
- const f={heading:headingFontSelect.value,body:bodyFontSelect.value};
- try{localStorage.setItem('pratikPortfolioFonts',JSON.stringify(f));}catch(e){}
- applyFonts(f.heading,f.body);
-}
-headingFontSelect.addEventListener('change',saveFonts);
-bodyFontSelect.addEventListener('change',saveFonts);
+ fileInput.value='';if(n)changed();render();
+ if(skipped.length)alert('Not added (use JPG, PNG, WebP, GIF or AVIF under 50 MB): '+skipped.join(', '));
+};
 
-// Text editing: edits are saved in this browser's local storage.
-const editableText = Array.from(document.querySelectorAll('[data-edit-key]'));
-const editTextBtn = document.getElementById('editTextBtn');
-const saveTextBtn = document.getElementById('saveTextBtn');
-const cancelTextBtn = document.getElementById('cancelTextBtn');
-let textEditSnapshot = {};
-function restoreSavedText(){
+// ---------- GitHub ----------
+async function api(path,method='GET',body){
+ const r=await fetch('https://api.github.com/repos/'+gh.repo+path,{method,cache:'no-store',headers:{Authorization:'Bearer '+gh.token,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});
+ if(!r.ok)throw new Error('GitHub '+r.status+': '+(await r.json().catch(()=>({}))).message);
+ return r.json();
+}
+async function repoState(){
+ const head=(await api('/git/ref/heads/'+gh.branch)).object.sha;
+ const base=(await api('/git/commits/'+head)).tree.sha;
+ const files=new Map((await api('/git/trees/'+base+'?recursive=1')).tree.map(f=>[f.path,f.sha]));
+ return {head,base,files};
+}
+const toBase64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+const decodeText=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+
+async function signIn(){
+ gh={repo:admRepo.value.trim(),branch:admBranch.value.trim()||'main',token:admToken.value.trim()};
+ admError.textContent='Connecting…';
  try{
-  const saved=JSON.parse(localStorage.getItem('pratikPortfolioText')||'{}');
-  editableText.forEach(el=>{
-   const key=el.dataset.editKey;
-   if(typeof saved[key]==='string')el.innerHTML=saved[key];
-  });
- }catch(e){}
+  const {files}=await repoState();
+  if(!files.has('index.html')||!files.has('photos.json'))throw new Error('index.html and photos.json must be in the top folder of that branch.');
+  loadedSha=files.get('photos.json');
+  const json=JSON.parse(decodeText((await api('/git/blobs/'+loadedSha)).content));
+  // Carry over text and fonts saved in this browser by the old editor.
+  try{json.text=json.text||JSON.parse(localStorage.getItem('pratikPortfolioText'))||{};json.fonts=json.fonts||JSON.parse(localStorage.getItem('pratikPortfolioFonts'))||undefined}catch(e){}
+  try{localStorage.setItem('pratikAdminRepo',gh.repo);sessionStorage.setItem('pratikAdminToken',gh.token)}catch(e){}
+  isAdmin=true;document.body.classList.add('admin');
+  admLogin.hidden=true;admPanel.hidden=false;stopHeroTimer();
+  textEls().forEach(el=>{el.contentEditable='true';el.oninput=changed;el.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}});
+  applySite(json);say('Signed in. Click any text to edit it.');
+ }catch(e){admError.textContent=e.message}
 }
-function startTextEditing(){
- textEditSnapshot={};
- editableText.forEach(el=>{
-  textEditSnapshot[el.dataset.editKey]=el.innerHTML;
-  el.contentEditable='true';
-  el.spellcheck=true;
- });
- document.body.classList.add('text-editing');
- fontControls.hidden=false;
- editTextBtn.hidden=true;saveTextBtn.hidden=false;cancelTextBtn.hidden=false;
-}
-function finishTextEditing(){
- editableText.forEach(el=>{el.contentEditable='false';});
- document.body.classList.remove('text-editing');
- fontControls.hidden=true;
- editTextBtn.hidden=false;saveTextBtn.hidden=true;cancelTextBtn.hidden=true;
-}
-editTextBtn.addEventListener('click',startTextEditing);
-saveTextBtn.addEventListener('click',()=>{
- const saved={};
- editableText.forEach(el=>saved[el.dataset.editKey]=el.innerHTML);
- try{localStorage.setItem('pratikPortfolioText',JSON.stringify(saved));}
- catch(e){alert('Could not save text in this browser.');return;}
- finishTextEditing();
-});
-cancelTextBtn.addEventListener('click',()=>{
- editableText.forEach(el=>el.innerHTML=textEditSnapshot[el.dataset.editKey]??el.innerHTML);
- finishTextEditing();
-});
-restoreSavedText();
-restoreFonts();
+document.addEventListener('click',e=>{if(isAdmin&&e.target.closest('a[data-edit-key], [data-edit-key] a'))e.preventDefault()});
 
+async function publish(){
+ admPublish.disabled=true;
+ try{
+  say('Checking repository…');
+  const {head,base,files}=await repoState();
+  if(files.get('photos.json')!==loadedSha)throw new Error('The site changed somewhere else. Reload before publishing.');
+  const tree=[];
+  const add=(path,sha)=>tree.push({path,mode:'100644',type:'blob',sha});
+  const fresh=photos.filter(p=>p.file);
+  for(const [i,p] of fresh.entries()){
+   say('Uploading photo '+(i+1)+' of '+fresh.length+'…');
+   // The original file bytes: no resizing or recompression.
+   add(p.src,(await api('/git/blobs','POST',{content:await toBase64(p.file),encoding:'base64'})).sha);
+  }
+  const kept=new Set(photos.map(p=>p.src));
+  (site.photos||[]).forEach(p=>{if(!kept.has(p.src)&&p.src.startsWith('images/')&&files.has(p.src))add(p.src,null)});
+  const text={};textEls().forEach(el=>text[el.dataset.editKey]=el.innerHTML);
+  const next={...site,version:1,text,fonts:{heading:headingFontSelect.value,body:bodyFontSelect.value},
+   photos:photos.map(({data,file,...p})=>({...p,format:p.src.split('.').pop()}))};
+  const json=await api('/git/blobs','POST',{content:JSON.stringify(next,null,2),encoding:'utf-8'});
+  add('photos.json',json.sha);
+  say('Saving…');
+  const newTree=await api('/git/trees','POST',{base_tree:base,tree});
+  const commit=await api('/git/commits','POST',{message:'Update portfolio from admin',tree:newTree.sha,parents:[head]});
+  await api('/git/refs/heads/'+gh.branch,'PATCH',{sha:commit.sha});
+  loadedSha=json.sha;site=next;photos.forEach(p=>delete p.file);dirty=false;
+  say('Published. The live site updates in a minute or two.');
+ }catch(e){say('Not published. '+e.message)}
+ admPublish.disabled=false;
+}
+
+// ---------- Start ----------
+admSignIn.onclick=signIn;admPublish.onclick=publish;
+admExit.onclick=()=>{try{sessionStorage.removeItem('pratikAdminToken')}catch(e){}location.href=location.pathname};
+function openLogin(){
+ if(location.hash!=='#admin'||isAdmin)return;
+ admLogin.hidden=false;
+ const owner=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'';
+ try{admRepo.value=localStorage.getItem('pratikAdminRepo')||(owner?owner+'/'+(location.pathname.split('/')[1]||location.hostname):'');admToken.value=sessionStorage.getItem('pratikAdminToken')||''}catch(e){}
+}
+window.addEventListener('hashchange',openLogin);
+applySite({photos:original.map(p=>({...p,src:p.data}))});
+fetch('photos.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!isAdmin)applySite(j)}).catch(()=>{}).finally(openLogin);
 </script>
 </body></html>
