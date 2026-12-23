@@ -82,6 +82,14 @@
       "height": 2560
     },
     {
+      "id": "photo-1798032419618-0",
+      "name": "1000541468",
+      "src": "images/photo-1798032419618-0.jpg",
+      "width": 1707,
+      "height": 2560,
+      "format": "jpg"
+    },
+    {
       "id": "photo-10",
       "name": "Photograph 10",
       "src": "images/photo-10.jpeg",
@@ -96,6 +104,14 @@
       "format": "jpeg",
       "width": 1706,
       "height": 2274
+    },
+    {
+      "id": "photo-1798032419796-1",
+      "name": "1000541467",
+      "src": "images/photo-1798032419796-1.jpg",
+      "width": 1707,
+      "height": 2560,
+      "format": "jpg"
     },
     {
       "id": "photo-1798031212675-0",
