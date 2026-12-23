@@ -620,10 +620,13 @@ let visibleHeroImage = heroImage;
 
 // A photo's category decides which carousel shows it. Until you choose, shape decides.
 const category=p=>p.hero||((p.width||2)>(p.height||3)?'desktop':'mobile');
+// One random draw per visit, so the slides stay put until the page is reloaded.
+const draw=new Map();
+const luck=p=>{if(!draw.has(p.id))draw.set(p.id,Math.random());return draw.get(p.id)};
 function heroList(){
  const mode=heroIsMobile()?'mobile':'desktop';
  const list=photos.filter(p=>category(p)===mode||category(p)==='both');
- return list.length?list:photos.slice(0,1);
+ return list.length?list.sort((a,b)=>luck(a)-luck(b)).slice(0,3):photos.slice(0,1);
 }
 function buildDots(n){
  if(heroDots.length===n)return;
