@@ -1,31 +1,20 @@
-# pratikmohanty231.github.io
+# Pratik Mohanty Photography — GitHub Pages
 
-Personal website and GitHub Pages portfolio for
-[Pratik Mohanty](https://github.com/pratikmohanty231).
+## Upload these items to the ROOT of your repository
 
-## About
+- `index.html`
+- `photos.json`
+- the complete `images/` folder
 
-This repository contains the source for a personal website hosted with GitHub
-Pages.
+The website loads its ten initial photographs from `images/photo-01.jpeg` through `images/photo-10.jpeg`.
+Do not rename the image files unless you also update `index.html` and `photos.json`.
 
-## Local Preview
+## Publish
 
-If the site uses a static HTML setup, preview it with any local web server:
+1. Open `pratikmohanty231/pratikmohanty231.github.io`.
+2. Add file → Upload files.
+3. Upload `index.html`, `photos.json`, and the `images` folder contents (keep the folder structure).
+4. Commit to `main`.
+5. Settings → Pages → Deploy from a branch → `main` → `/ (root)` → Save.
 
-```bash
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-For Jekyll or another site generator, use the corresponding generator's local
-preview command after installing its dependencies.
-
-## Deployment
-
-GitHub Pages builds and publishes the site from this repository. Push changes
-to the default branch to update the live site.
-
-## License
-
-Add the license for this project's source code here.
+The existing browser-side editing/upload controls are not a secure remote admin system. Changes made through browser local storage are local to that browser and do not write back to GitHub.

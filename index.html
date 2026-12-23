@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11110f">
+<title>Pratik Mohanty — Photography</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Lora:wght@400;500;600&family=Manrope:wght@400;500;600&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Raleway:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap');
+:root{--bg:#10100f;--panel:#171716;--ink:#f4f0e9;--muted:#9c9991;--line:#292927;--accent:#d9b77d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,Helvetica,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.78),0 2px 9px rgba(0,0,0,.38)}
+button,input{font:inherit}a{color:inherit;text-decoration:none}.wrap{max-width:1600px;margin:auto;padding:0 4.5vw}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;position:absolute;z-index:5;top:0;left:50%;transform:translateX(-50%);width:100vw;padding:0 4.5vw;background:linear-gradient(180deg,#08080755,transparent);margin:0}
+.brand{font-family:'Playfair Display',Georgia,serif;font-size:17px;letter-spacing:.025em}.brand small{display:block;font:9px Arial;letter-spacing:.19em;color:var(--muted);margin-top:4px;text-transform:uppercase}
+nav{display:flex;gap:30px;color:#c5c1b9;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.hero{height:100vh;height:100svh;min-height:100svh;max-height:none;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;margin:0 calc(-4.5vw);margin-top:-66px;padding-top:66px;overflow:hidden;background:#25231e}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0005 0%,#0002 35%,#0009 100%)}
+.hero-photo{position:absolute;inset:0;height:100%;width:100%;overflow:hidden}
+.hero-photo img{transition:opacity .32s ease;width:100%;height:100%;object-fit:cover;object-position:center 43%;filter:saturate(.78) brightness(.78)}
+.hero-copy{position:relative;z-index:1;padding:30px 24px;max-width:850px}
+.kicker{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#e3d5bd}
+h1{font:clamp(46px,7vw,92px)/.98 'Playfair Display',Georgia,serif;font-weight:700;letter-spacing:-.045em;margin:18px 0 15px;text-shadow:0 2px 5px #000c,0 5px 24px #000b}
+.intro{max-width:480px;margin:0 auto;color:#e0dcd4;font:14px/1.7 'Playfair Display',Georgia,serif}
+.hero-label{position:absolute;z-index:1;bottom:22px;left:4.5vw;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#e4e0d8}
+.section-head{display:flex;align-items:end;justify-content:space-between;padding:65px 0 20px}
+h2{font:clamp(30px,4vw,48px)/1 'Playfair Display',Georgia,serif;font-weight:400;margin:0;letter-spacing:-.035em}
+.section-head p{font-size:9px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin:0}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 16px}
+.btn{border:1px solid #5a5851;background:transparent;color:var(--ink);padding:10px 13px;cursor:pointer;font-size:9px;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+.btn:hover{background:var(--ink);color:var(--bg)}.btn.primary{background:#e8e2d7;border-color:#e8e2d7;color:#171614}.btn.primary:hover{background:#fff}
+.hint{color:var(--muted);font-size:10px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:4px}
+.tile{position:relative;min-width:0;background:#22211d;overflow:hidden;align-self:start}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1);cursor:zoom-in;filter:saturate(.88)}
+.tile:hover img{transform:scale(1.035)}
+.tile .num{position:absolute;left:12px;top:12px;font-size:9px;letter-spacing:.12em;background:#111b;padding:6px 8px;opacity:0;transition:.2s}
+.actions{position:absolute;right:9px;top:9px;display:flex;gap:5px;opacity:0;visibility:hidden;transform:translateY(-5px);transition:opacity .2s,transform .2s,visibility .2s}
+.tile:hover .actions,.tile:focus-within .actions{opacity:1;visibility:visible;transform:translateY(0)}.tile:hover .num,.tile:focus-within .num{opacity:1}
+.action{border:1px solid #ffffff35;background:#111d;color:#fff;padding:9px 11px;cursor:pointer;font-size:10px;letter-spacing:.04em;backdrop-filter:blur(8px)}.action[title^="Edit"]{padding:9px 13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.action:hover{background:var(--accent);color:#111}.tile-caption{position:absolute;bottom:0;left:0;right:0;padding:38px 13px 12px;background:linear-gradient(transparent,#0008);font:14px 'Playfair Display',Georgia,serif;pointer-events:none;opacity:0;transition:.2s}.tile:hover .tile-caption{opacity:1}
+.empty{border:1px dashed #625d53;padding:60px 20px;text-align:center;color:var(--muted);grid-column:1/-1}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:8vw;padding:125px 0 100px;border-bottom:1px solid var(--line)}
+.about p{font:19px/1.7 'Playfair Display',Georgia,serif;color:#c5c0b5;max-width:560px;margin:0}
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:8vw;padding:90px 0 100px;align-items:start}
+.contact h2{max-width:520px;font-size:clamp(36px,5vw,62px);line-height:1.02}
+.contact-copy{font:14px/1.8 'Playfair Display',Georgia,serif;color:#c5c0b5}.contact-copy a{display:inline-block;margin-top:12px;color:#f4f0e9;border-bottom:1px solid #777;padding-bottom:4px}
+footer{border-top:1px solid var(--line);padding:25px 0 38px;display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+#lightbox{position:fixed;inset:0;background:#080807f2;z-index:10;display:none;align-items:center;justify-content:center;padding:5vw}
+#lightbox.open{display:flex}#lightbox img{max-width:90vw;max-height:88vh;object-fit:contain}
+#lightbox button{position:absolute;top:20px;right:24px}
+#fileInput{display:none}
+@media(max-width:760px){.wrap{padding:0 18px}header{height:62px;padding:0 18px}nav{gap:13px;font-size:9px}.hero{height:66vh;min-height:460px;margin:0 -18px;margin-top:-62px;padding-top:62px}.hero-copy{padding:20px}.hero-label{left:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.tile{aspect-ratio:auto}.actions{opacity:1;visibility:visible;transform:none}.action{padding:7px 8px}.about,.contact{grid-template-columns:1fr;gap:22px;padding:75px 0}.hint{width:100%;margin:4px 0 0}.section-head{padding-top:48px}footer{gap:15px;flex-direction:column}}
+
+
+
+/* One-time opening typography animation */
+@keyframes heroTextIn{
+  from{opacity:0;transform:translateY(26px);filter:blur(7px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+.hero-copy .kicker,.hero-copy h1,.hero-copy .intro{
+  opacity:0;animation:heroTextIn 1s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.hero-copy .kicker{animation-delay:.12s}
+.hero-copy h1{animation-delay:.34s}
+.hero-copy .intro{animation-delay:.62s}
+/* Gallery photographs reveal gently as they enter the viewport */
+.tile{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.tile.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.tile img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}
+@media(prefers-reduced-motion:reduce){
+ .hero-copy .kicker,.hero-copy h1,.hero-copy .intro{opacity:1;animation:none;filter:none;transform:none}
+ .tile{opacity:1;transform:none;transition:none}
+}
+
+
+/* Responsive refinement: consistent alignment and comfortable phone layouts */
+.section-head{align-items:center;min-height:44px}
+.about,.contact{align-items:start}
+.about>div,.contact>div{min-width:0}
+.about h2,.contact h2{max-width:100%;overflow-wrap:normal}
+.about p,.contact-copy{max-width:620px}
+.hero-copy{width:min(100%,850px)}
+@media(max-width:760px){
+  .wrap{padding-left:18px;padding-right:18px}
+  header{height:auto;min-height:76px;padding:12px 18px 10px;display:flex;flex-wrap:wrap;align-content:center;gap:10px 12px}
+  .brand{font-size:15px;line-height:1.15;white-space:nowrap}
+  .brand small{font-size:8px;letter-spacing:.15em;margin-top:3px}
+  nav{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:8px;letter-spacing:.08em;white-space:nowrap}
+  nav a{padding:5px 0}
+  .hero{height:100vh;height:100svh;min-height:100svh;max-height:none;margin-left:-18px;margin-right:-18px;margin-top:-76px;padding:76px 10px 0}
+  .hero-copy{padding:18px 8px;max-width:560px}
+  .kicker{font-size:8px;letter-spacing:.2em}
+  h1{font-size:clamp(39px,11vw,62px);line-height:1.02;letter-spacing:-.04em;margin:15px 0 13px}
+  .intro{font-size:13px;line-height:1.65;max-width:330px}
+  .hero-label{left:18px;bottom:16px;font-size:8px;letter-spacing:.14em}
+  .section-head{padding:42px 0 16px;justify-content:flex-start}
+  .toolbar{gap:8px;margin-bottom:12px}
+  .btn{font-size:8px;padding:10px 9px;letter-spacing:.08em}
+  .hint{font-size:9px;line-height:1.5;margin:2px 0 0;width:100%}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .tile{width:100%;}
+  .tile img{width:100%;height:100%;object-fit:cover}
+  .actions{left:6px;right:6px;top:auto;bottom:6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;opacity:1;visibility:visible;transform:none}
+  .action,.action[title^="Edit"]{min-width:0;padding:7px 2px;font-size:9px;line-height:1.1;letter-spacing:0;text-align:center}
+  .tile .num{left:6px;top:6px;padding:4px 6px;font-size:8px;opacity:1}
+  .tile-caption{display:none}
+  .about{grid-template-columns:1fr;gap:18px;padding:68px 0 58px}
+  .about h2{font-size:clamp(32px,9vw,44px);margin-top:13px!important}
+  .about p{font-size:17px;line-height:1.65;max-width:100%}
+  .contact{grid-template-columns:1fr;gap:18px;padding:62px 0 66px}
+  .contact h2{font-size:clamp(36px,10vw,50px);line-height:1.04;max-width:440px}
+  .contact-copy{font-size:14px;line-height:1.75;max-width:100%}
+  footer{align-items:flex-start;gap:12px;padding:22px 0 30px;font-size:8px;line-height:1.5}
+  #lightbox{padding:16px}
+  #lightbox img{max-width:100%;max-height:82svh}
+  #lightbox button{top:12px;right:12px}
+}
+@media(max-width:380px){
+  .wrap{padding-left:14px;padding-right:14px}
+  header{padding-left:14px;padding-right:14px}
+  nav{font-size:7.5px;letter-spacing:.04em;gap:5px}
+  .hero{margin-left:-14px;margin-right:-14px}
+  .hero-label{left:14px}
+  .grid{gap:3px}
+  .action,.action[title^="Edit"]{font-size:8px;padding:7px 1px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Public visitor presentation: responsive masonry and device-specific hero photo */
+#work .section-head, #work .toolbar { display:none !important; }
+.grid{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-auto-rows:8px;
+  grid-auto-flow:dense;
+  gap:8px;
+  align-items:start;
+}
+.tile{
+  display:block;
+  width:100%;
+  margin:0;
+  min-width:0;
+  break-inside:avoid;
+  vertical-align:top;
+  background:transparent;
+}
+.tile img{
+  display:block;
+  width:100%;
+  height:auto !important;
+  object-fit:contain;
+}
+.tile.gallery-span-4{grid-column:span 4}
+.tile.gallery-span-5{grid-column:span 5}
+.tile.gallery-span-6{grid-column:span 6}
+.tile.gallery-span-7{grid-column:span 7}
+.tile.gallery-span-8{grid-column:span 8}
+.tile .num,.tile .actions,.tile .tile-caption{display:none !important;}
+@media(max-width:760px){
+  .grid{display:block;columns:2;column-gap:4px;}
+  .tile{display:inline-block;width:100%;margin:0 0 4px;}
+  .tile[class*='gallery-span-']{grid-column:auto}
+}
+@media(min-width:761px){
+  .hero-photo img{object-fit:contain;object-position:center center;background:#10100f;}
+
+  /* Editorial variable-size gallery: selected frames get more visual weight. */
+  .grid{
+    display:grid;
+    columns:auto;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    grid-auto-rows:8px;
+    grid-auto-flow:dense;
+    gap:5px;
+  }
+  .tile{
+    display:block;
+    width:auto;
+    height:auto;
+    min-height:0;
+    margin:0;
+    overflow:hidden;
+  }
+  .tile img{
+    width:100%;
+    height:100% !important;
+    object-fit:cover;
+  }
+  .tile:nth-child(8n+1){grid-column:span 3;grid-row:span 42;}
+  .tile:nth-child(8n+2){grid-column:span 3;grid-row:span 31;}
+  .tile:nth-child(8n+3){grid-column:span 2;grid-row:span 31;}
+  .tile:nth-child(8n+4){grid-column:span 2;grid-row:span 36;}
+  .tile:nth-child(8n+5){grid-column:span 2;grid-row:span 27;}
+  .tile:nth-child(8n+6){grid-column:span 3;grid-row:span 39;}
+  .tile:nth-child(8n+7){grid-column:span 3;grid-row:span 29;}
+  .tile:nth-child(8n+8){grid-column:span 2;grid-row:span 34;}
+}
+
+
+/* Three-image hero carousel */
+.hero-indicators{
+ position:absolute;z-index:3;left:4.5vw;bottom:54px;
+ display:flex;align-items:center;gap:9px;
+}
+.hero-indicator{
+ appearance:none;width:11px;height:11px;padding:0;
+ border:1px solid rgba(255,255,255,.82);border-radius:0;
+ background:rgba(255,255,255,.16);cursor:pointer;
+ transition:background .28s ease,transform .28s ease,border-color .28s ease;
+}
+.hero-indicator:hover{transform:scale(1.16)}
+.hero-indicator.is-active{background:#f4f0e9;border-color:#f4f0e9}
+.hero-indicator:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:760px){
+ .hero-indicators{left:5vw;bottom:55px;gap:10px}
+ .hero-indicator{width:12px;height:12px}
+ .hero-label{left:auto;right:5vw;bottom:56px;font-size:7px;letter-spacing:.13em}
+}
+
+
+/* Desktop gallery: preserve every photograph's original aspect ratio.
+   This rule is scoped to the gallery; the hero carousel remains edge-to-edge/cropped. */
+@media(min-width:761px){
+  #gallery .tile{
+    height:auto !important;
+    min-height:0 !important;
+    aspect-ratio:auto !important;
+  }
+  #gallery .tile img{
+    display:block;
+    width:100%;
+    height:auto !important;
+    max-height:none !important;
+    aspect-ratio:auto !important;
+    object-fit:contain !important;
+  }
+}
+
+
+/* Centered masthead and navigation; typography sizes remain unchanged. */
+header{
+  height:92px;
+  padding:12px 4.5vw 10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  text-align:center;
+}
+header .brand{display:block;text-align:center}
+header nav{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:30px;
+}
+@media(max-width:760px){
+  header{
+    height:82px;
+    min-height:82px;
+    padding:9px 14px 8px;
+    flex-wrap:nowrap;
+    align-content:center;
+    gap:7px;
+  }
+  header .brand{font-size:15px}
+  header nav{
+    width:100%;
+    justify-content:center;
+    gap:clamp(12px,4vw,20px);
+    font-size:9px;
+    letter-spacing:.08em;
+  }
+}
+@media(max-width:380px){
+  header{height:82px;min-height:82px;padding-left:10px;padding-right:10px}
+  header nav{gap:10px;font-size:8px;letter-spacing:.04em}
+}
+
+
+/* Hero footer credit and centred navigation refinement */
+header{justify-content:center}
+.brand{position:absolute;left:4.5vw}
+nav{margin:0 auto;justify-content:center}
+.hero-label{
+  left:auto !important;
+  right:4.5vw;
+  bottom:22px;
+  text-align:right;
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:12px;
+  letter-spacing:.16em;
+}
+.hero-indicators{bottom:22px}
+@media(max-width:760px){
+  header{justify-content:center;gap:10px 12px}
+  .brand{position:static;margin:0 auto;text-align:center}
+  nav{width:100%;margin:0 auto;justify-content:center;gap:clamp(12px,4vw,24px)}
+  .hero-indicators{left:18px;bottom:18px}
+  .hero-label{
+    right:18px;
+    bottom:18px;
+    left:auto !important;
+    font-size:11px;
+    letter-spacing:.13em;
+  }
+}
+@media(max-width:380px){
+  nav{gap:clamp(9px,3vw,15px)}
+  .hero-label{font-size:10px}
+}
+
+
+/* Final hero treatment: fill the viewport without distorting the photograph. */
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover !important;object-position:center 43%;background:transparent}
+@media(max-width:760px){
+  header{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  header .brand{position:static;left:auto;margin:0 auto;text-align:center}
+  header nav{width:100%;display:flex;justify-content:center;align-items:center;margin:0 auto;gap:clamp(12px,4vw,20px);white-space:nowrap}
+  .hero-photo img{object-fit:cover !important;object-position:center 43%}
+  .hero-label{left:auto !important;right:18px;bottom:18px;text-align:right}
+  .hero-indicators{left:18px;bottom:18px}
+}
+@media(max-width:380px){
+  header nav{gap:10px;font-size:8px}
+  .hero-label{right:14px;font-size:9px}
+  .hero-indicators{left:14px}
+}
+
+
+/* Final responsive hero layout: centred navigation, bottom-right name, full-bleed cover image */
+header{
+  justify-content:center !important;
+  align-items:flex-start !important;
+}
+header .brand{
+  position:absolute !important;
+  top:calc(100svh - 43px) !important;
+  right:4.5vw !important;
+  left:auto !important;
+  margin:0 !important;
+  text-align:right !important;
+  font-size:17px !important;
+  line-height:1 !important;
+  z-index:6;
+}
+header .brand small{display:none !important}
+header nav{
+  position:absolute !important;
+  top:27px !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+  width:max-content !important;
+  margin:0 !important;
+  justify-content:center !important;
+  white-space:nowrap;
+}
+.hero-label{display:none !important}
+.hero-photo,#heroImage{width:100%;height:100%;min-height:100%;object-fit:cover !important}
+#heroImage{display:block;object-position:center center !important}
+@media(max-width:760px){
+  header{
+    height:62px !important;
+    padding:0 18px !important;
+  }
+  header .brand{
+    top:calc(100svh - 38px) !important;
+    right:18px !important;
+    font-size:17px !important;
+  }
+  header nav{
+    top:25px !important;
+    left:50% !important;
+    width:max-content !important;
+    gap:13px !important;
+    font-size:9px !important;
+  }
+  .hero{
+    height:100vh !important;
+    height:100svh !important;
+    min-height:100svh !important;
+    max-height:none !important;
+    margin:0 -18px !important;
+    margin-top:-62px !important;
+    padding-top:62px !important;
+  }
+  .hero-photo{inset:0 !important}
+  #heroImage{object-fit:cover !important;object-position:center center !important}
+}
+
+
+/* Smooth cinematic header fade — no solid/grey strip */
+header{
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,.58) 0%,
+    rgba(0,0,0,.34) 38%,
+    rgba(0,0,0,.12) 72%,
+    rgba(0,0,0,0) 100%
+  ) !important;
+  border-bottom:0 !important;
+}
+@media(max-width:760px){
+  header{
+    background:linear-gradient(
+      to bottom,
+      rgba(0,0,0,.58) 0%,
+      rgba(0,0,0,.30) 42%,
+      rgba(0,0,0,.08) 78%,
+      rgba(0,0,0,0) 100%
+    ) !important;
+  }
+}
+
+
+/* Inline text editor controls */
+[hidden]{display:none !important}
+body.text-editing [data-edit-key]{
+  outline:1px dashed rgba(217,183,125,.9);
+  outline-offset:5px;
+  cursor:text;
+  background-color:rgba(217,183,125,.07);
+}
+body.text-editing [data-edit-key]:focus{
+  outline:1px solid var(--accent);
+  background-color:rgba(217,183,125,.12);
+}
+#saveTextBtn{background:#e8e2d7;color:#171614;border-color:#e8e2d7}
+
+
+/* Typography controls shown only while editing */
+.font-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;padding:12px 0 4px}
+.font-controls[hidden]{display:none !important}
+.font-controls label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.font-controls select{max-width:min(100%,290px);border:1px solid #5a5851;background:#171716;color:var(--ink);padding:9px 10px;font:11px 'DM Sans',Arial,sans-serif}
+@media(max-width:760px){.font-controls{align-items:stretch;flex-direction:column;gap:8px}.font-controls label{justify-content:space-between}.font-controls select{max-width:65%;min-width:0}}
+
+
+
+/* Subtle light-gray lift for legibility over the hero photograph */
+.hero-copy{
+  text-shadow:0 1px 5px rgba(205,205,205,.38), 0 3px 14px rgba(175,175,175,.22);
+}
+.hero-copy h1{
+  text-shadow:0 2px 6px rgba(205,205,205,.38), 0 5px 20px rgba(175,175,175,.24);
+}
+
+
+/* Hero kicker: readable and visually closer to the main title */
+.hero-copy .kicker{
+  font-size:12px;
+  line-height:1.35;
+  letter-spacing:.22em;
+  margin-bottom:8px;
+  text-shadow:0 1px 5px rgba(205,205,205,.38), 0 3px 14px rgba(175,175,175,.22);
+}
+.hero-copy h1{
+  margin-top:8px;
+}
+@media (max-width:600px){
+  .hero-copy .kicker{
+    font-size:10px;
+    letter-spacing:.18em;
+    margin-bottom:6px;
+  }
+  .hero-copy h1{margin-top:6px;}
+}
+
+/* Bring the hero kicker closer to the main headline */
+.hero-copy .kicker{
+  position:relative;
+  top:10px;
+  margin-bottom:10px;
+}
+
+/* Tighten spacing between the hero headline and its supporting line */
+.hero-copy h1{
+  margin-bottom:6px;
+}
+
+/* Bring the hero kicker noticeably closer to the main headline */
+.hero-copy .kicker{
+  top:28px;
+  margin-bottom:0;
+}
+.hero-copy h1{
+  margin-top:8px;
+}
+
+
+/* Layered crossfade for a smoother, uninterrupted hero carousel */
+.hero-photo{position:absolute;inset:0;overflow:hidden}
+.hero-photo img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover !important;
+  object-position:center 43%;
+  transition:opacity 1.6s ease-in-out !important;
+  will-change:opacity;
+}
+#heroImage{opacity:1}
+#heroImageNext{opacity:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="#" data-edit-key="brand">PRATIK MOHANTY<small>Photography · Aarhus, Denmark</small></a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://www.instagram.com/pratikmohanty231/" target="_blank" rel="noopener">Instagram ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="hero-photo" aria-roledescription="carousel" aria-label="Featured photography">
+<img id="heroImage" alt="Featured photograph" fetchpriority="high">
+<img id="heroImageNext" alt="" aria-hidden="true" fetchpriority="low">
+<div class="hero-indicators" role="group" aria-label="Choose featured photograph">
+<button class="hero-indicator is-active" type="button" aria-label="Show featured photograph 1" aria-pressed="true" data-slide="0"></button>
+<button class="hero-indicator" type="button" aria-label="Show featured photograph 2" aria-pressed="false" data-slide="1"></button>
+<button class="hero-indicator" type="button" aria-label="Show featured photograph 3" aria-pressed="false" data-slide="2"></button>
+</div>
+<span class="hero-label">PRATIK MOHANTY</span>
+</div>
+<div class="hero-copy"><div class="kicker" data-edit-key="hero-kicker">Photography / Visual journal</div><h1 data-edit-key="hero-title">Places, people<br>&amp; passing light.</h1><p class="intro" data-edit-key="hero-intro">A collection of moments, places and details — seen through my lens.</p></div>
+</section>
+<section id="work">
+
+<div class="toolbar"><button class="btn primary" id="addBtn">＋ Add photographs</button><button class="btn" id="resetBtn">Restore original set</button><button class="btn" id="editTextBtn" type="button">Edit text</button>
+<div class="font-controls" id="fontControls" hidden aria-label="Typography settings">
+  <label>Heading font
+    <select id="headingFontSelect">
+      <option value="Playfair Display">Playfair Display — elegant editorial</option>
+      <option value="Cormorant Garamond">Cormorant Garamond — refined, high contrast</option>
+      <option value="Libre Baskerville">Libre Baskerville — classic</option>
+      <option value="Lora">Lora — warm and literary</option>
+      <option value="DM Serif Display">DM Serif Display — bold editorial</option>
+      <option value="Bodoni Moda">Bodoni Moda — fashion magazine</option>
+    </select>
+  </label>
+  <label>Body font
+    <select id="bodyFontSelect">
+      <option value="DM Sans">DM Sans — clean and modern</option>
+      <option value="Inter">Inter — minimal and crisp</option>
+      <option value="Manrope">Manrope — contemporary</option>
+      <option value="Montserrat">Montserrat — geometric</option>
+      <option value="Raleway">Raleway — refined and airy</option>
+      <option value="Source Sans 3">Source Sans 3 — understated</option>
+    </select>
+  </label>
+</div>
+<button class="btn" id="saveTextBtn" type="button" hidden>Save text</button><button class="btn" id="cancelTextBtn" type="button" hidden>Cancel</button><span class="hint">Hover a photo for controls · drag to reorder</span><input id="fileInput" type="file" accept="image/*" multiple></div>
+<div class="grid" id="gallery"></div>
+</section>
+<section class="about" id="about"><div><div class="kicker" data-edit-key="about-kicker">A little about me</div><h2 style="margin-top:20px" data-edit-key="about-title">Looking closer.</h2></div><p data-edit-key="about-body">I’m Pratik, a photographer drawn to the quiet character of everyday places — warm light, city streets, passing people and the small details that make a moment feel like a memory.</p></section> 
+<section class="contact" id="contact">
+<div><div class="kicker" data-edit-key="contact-kicker">Have something in mind?</div><h2 data-edit-key="contact-title">Let’s talk about your next story.</h2></div>
+<div class="contact-copy" data-edit-key="contact-body">For collaborations, photography projects or just to say hello.<br><a href="https://www.instagram.com/pratikmohanty231/" target="_blank" rel="noopener">Get in touch on Instagram ↗</a></div>
+</section>
+</main>
+<footer><span>© <span id="year"></span> Pratik Mohanty</span><a href="https://www.instagram.com/pratikmohanty231/" target="_blank" rel="noopener">@pratikmohanty231 ↗</a><span>Photography · Aarhus, Denmark</span></footer>
+</div>
+<div id="lightbox"><button class="btn" id="closeLightbox">Close ✕</button><img alt="Expanded photograph"></div>
+<script>
+const original = [{"id":"photo-1","name":"Photograph 01","data":"images/photo-01.jpeg","width":1024,"height":1536},{"id":"photo-2","name":"Photograph 02","data":"images/photo-02.jpeg","width":1024,"height":1536},{"id":"photo-3","name":"Photograph 03","data":"images/photo-03.jpeg","width":1536,"height":1024},{"id":"photo-4","name":"Photograph 04","data":"images/photo-04.jpeg","width":1024,"height":1536},{"id":"photo-5","name":"Photograph 05","data":"images/photo-05.jpeg","width":1024,"height":1536},{"id":"photo-6","name":"Photograph 06","data":"images/photo-06.jpeg","width":1024,"height":1536},{"id":"photo-7","name":"Photograph 07","data":"images/photo-07.jpeg","width":1024,"height":1536},{"id":"photo-8","name":"Photograph 08","data":"images/photo-08.jpeg","width":1024,"height":1536},{"id":"photo-9","name":"Photograph 09","data":"images/photo-09.jpeg","width":1024,"height":1536},{"id":"photo-10","name":"Photograph 10","data":"images/photo-10.jpeg","width":1024,"height":1536}];
+let photos = original.map(p=>({...p}));
+const gallery=document.getElementById('gallery'), fileInput=document.getElementById('fileInput');
+const heroImage=document.getElementById('heroImage'), heroImageNext=document.getElementById('heroImageNext'), count=document.getElementById('count');
+let dragged=null;
+function persist(){try{localStorage.setItem('pratikPortfolioPhotos',JSON.stringify(photos))}catch(e){}}
+
+
+let galleryRevealObserver=null;
+function observeGalleryTiles(){
+ if(galleryRevealObserver)galleryRevealObserver.disconnect();
+ const tiles=gallery.querySelectorAll('.tile');
+ if(!('IntersectionObserver' in window)){tiles.forEach(t=>t.classList.add('is-visible'));return}
+ galleryRevealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add('is-visible');
+    galleryRevealObserver.unobserve(entry.target);
+   }
+  });
+ },{root:null,rootMargin:'0px 0px -7% 0px',threshold:.08});
+ tiles.forEach(tile=>galleryRevealObserver.observe(tile));
+}
+
+let heroSlideIndex = 0;
+let heroTimer = null;
+const heroSlides = [
+ {desktop:2, mobile:0},
+ {desktop:8, mobile:5},
+ {desktop:9, mobile:9}
+];
+const heroDots = Array.from(document.querySelectorAll('.hero-indicator'));
+const heroIsMobile = () => window.matchMedia('(max-width: 760px)').matches;
+
+let visibleHeroImage = heroImage;
+
+function paintHero(index){
+ if(!photos.length) return;
+ heroSlideIndex = (index + heroSlides.length) % heroSlides.length;
+ const pair = heroSlides[heroSlideIndex];
+ const photoIndex = heroIsMobile() ? pair.mobile : pair.desktop;
+ const selected = photos[photoIndex] || photos[0];
+ const incoming = visibleHeroImage === heroImage ? heroImageNext : heroImage;
+ const outgoing = visibleHeroImage;
+ const nextSrc = selected?.data || '';
+
+ // Load the next photograph before fading it in, so the transition never
+ // flashes an empty frame or exposes a partially loaded image.
+ const preload = new Image();
+ preload.onload = () => {
+  incoming.src = nextSrc;
+  incoming.style.opacity = '1';
+  outgoing.style.opacity = '0';
+  incoming.alt = `Featured photograph ${heroSlideIndex+1}`;
+  visibleHeroImage = incoming;
+ };
+ preload.onerror = () => {
+  incoming.src = nextSrc;
+  incoming.style.opacity = '1';
+  outgoing.style.opacity = '0';
+  visibleHeroImage = incoming;
+ };
+ preload.src = nextSrc;
+
+ heroDots.forEach((dot,i)=>{
+  const active = i===heroSlideIndex;
+  dot.classList.toggle('is-active',active);
+  dot.setAttribute('aria-pressed',String(active));
+ });
+}
+
+function stopHeroTimer(){
+ if(heroTimer){window.clearInterval(heroTimer);heroTimer=null;}
+}
+function startHeroTimer(){
+ stopHeroTimer();
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  heroTimer=window.setInterval(()=>paintHero(heroSlideIndex+1),15000);
+ }
+}
+
+heroDots.forEach((dot,i)=>{
+ dot.addEventListener('click',()=>{paintHero(i);startHeroTimer();});
+});
+const heroRoot=document.querySelector('.hero-photo');
+if(heroRoot && !heroRoot.dataset.carouselBound){
+ heroRoot.addEventListener('mouseenter',stopHeroTimer);
+ heroRoot.addEventListener('mouseleave',startHeroTimer);
+ heroRoot.addEventListener('focusin',stopHeroTimer);
+ heroRoot.addEventListener('focusout',startHeroTimer);
+ heroRoot.dataset.carouselBound='true';
+}
+if(!window.__heroViewportListener){
+ window.addEventListener('resize',()=>paintHero(heroSlideIndex),{passive:true});
+ window.__heroViewportListener=true;
+}
+paintHero(heroSlideIndex);
+startHeroTimer();
+
+function render(){
+ gallery.innerHTML='';
+ if(!photos.length){gallery.innerHTML='<div class="empty">Your gallery is empty. Choose “Add photographs” to start building it again.</div>';return}
+ photos.forEach((p,i)=>{
+  const tile=document.createElement('article');
+  const desktopSpans=[8,4,5,7,4,6,4,8,4,5,7,4];
+  tile.className='tile gallery-span-'+desktopSpans[i%desktopSpans.length];
+  tile.draggable=true;tile.dataset.id=p.id;
+  const img=document.createElement('img');img.src=p.data;img.alt=p.name;img.loading=i<3?'eager':'lazy';img.addEventListener('load',()=>{
+   if(img.naturalWidth&&img.naturalHeight){
+    tile.style.aspectRatio=img.naturalWidth+'/'+img.naturalHeight;
+    if(window.innerWidth>760){
+     const rowHeight=8, gap=8, renderedHeight=img.getBoundingClientRect().height;
+     tile.style.gridRowEnd='span '+Math.max(1,Math.ceil((renderedHeight+gap)/(rowHeight+gap)));
+    }
+   }
+  });img.addEventListener('click',()=>openLightbox(p));
+  const num=document.createElement('span');num.className='num';num.textContent=String(i+1).padStart(2,'0');
+  const actions=document.createElement('div');actions.className='actions';
+  const up=button('↑','Move earlier',()=>move(i,-1));const down=button('↓','Move later',()=>move(i,1));
+  const replace=button('Edit','Edit / replace photo',()=>replacePhoto(i));const del=button('×','Delete photo',()=>removePhoto(i));
+  up.disabled=i===0;down.disabled=i===photos.length-1;actions.append(up,down,replace,del);
+  const caption=document.createElement('div');caption.className='tile-caption';caption.textContent=p.name||'Untitled frame';
+  tile.append(img,num,actions,caption);
+  tile.addEventListener('dragstart',e=>{dragged=i;e.dataTransfer.effectAllowed='move'});
+  tile.addEventListener('dragover',e=>e.preventDefault());
+  tile.addEventListener('drop',e=>{e.preventDefault();if(dragged!==null&&dragged!==i){const item=photos.splice(dragged,1)[0];photos.splice(i,0,item);persist();render()}dragged=null});
+  gallery.append(tile);
+ });
+ observeGalleryTiles();
+}
+window.addEventListener('resize',()=>{
+ const desktop=window.innerWidth>760;
+ document.querySelectorAll('#gallery .tile').forEach(tile=>{
+  if(!desktop){tile.style.gridRowEnd='';return}
+  const img=tile.querySelector('img');
+  if(img&&img.complete&&img.naturalWidth){
+   const renderedHeight=img.getBoundingClientRect().height;
+   tile.style.gridRowEnd='span '+Math.max(1,Math.ceil((renderedHeight+8)/16));
+  }
+ });
+});
+function button(label,title,fn){const b=document.createElement('button');b.className='action';b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',fn);return b}
+function move(i,d){const j=i+d;if(j<0||j>=photos.length)return;[photos[i],photos[j]]=[photos[j],photos[i]];persist();render()}
+function removePhoto(i){if(!confirm('Delete this photograph from the portfolio?'))return;photos.splice(i,1);persist();render()}
+function replacePhoto(i){fileInput.dataset.replaceIndex=i;fileInput.click()}
+document.getElementById('addBtn').onclick=()=>{delete fileInput.dataset.replaceIndex;fileInput.click()};
+fileInput.onchange=async e=>{
+ const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));
+ for(const file of files){const data=await readFile(file);const idx=fileInput.dataset.replaceIndex;
+  if(idx!==undefined){photos[Number(idx)]={id:'photo-'+Date.now(),name:file.name.replace(/\.[^.]+$/,''),data};delete fileInput.dataset.replaceIndex}
+  else photos.push({id:'photo-'+Date.now()+'-'+Math.random().toString(16).slice(2),name:file.name.replace(/\.[^.]+$/,''),data});
+ }
+ persist();render();fileInput.value='';
+};
+function readFile(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Restore the original 10 photographs? Your added photos and changes will be replaced.')){photos=original.map(p=>({...p}));persist();render()}};
+const lightbox=document.getElementById('lightbox');function openLightbox(p){lightbox.querySelector('img').src=p.data;lightbox.classList.add('open')}
+document.getElementById('closeLightbox').onclick=()=>lightbox.classList.remove('open');lightbox.onclick=e=>{if(e.target===lightbox)lightbox.classList.remove('open')};
+document.getElementById('year').textContent=new Date().getFullYear();
+try{const saved=localStorage.getItem('pratikPortfolioPhotos');if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))photos=parsed}}catch(e){}
+render();
+
+
+const fontControls=document.getElementById('fontControls');
+const headingFontSelect=document.getElementById('headingFontSelect');
+const bodyFontSelect=document.getElementById('bodyFontSelect');
+const fontPairs={
+ 'Playfair Display':"'Playfair Display',Georgia,serif",
+ 'Cormorant Garamond':"'Cormorant Garamond',Georgia,serif",
+ 'Libre Baskerville':"'Libre Baskerville',Georgia,serif",
+ 'Lora':"'Lora',Georgia,serif",
+ 'DM Serif Display':"'DM Serif Display',Georgia,serif",
+ 'Bodoni Moda':"'Bodoni Moda',Georgia,serif",
+ 'DM Sans':"'DM Sans',Arial,sans-serif",
+ 'Inter':"Inter,Arial,sans-serif",
+ 'Manrope':"Manrope,Arial,sans-serif",
+ 'Montserrat':"Montserrat,Arial,sans-serif",
+ 'Raleway':"Raleway,Arial,sans-serif",
+ 'Source Sans 3':"'Source Sans 3',Arial,sans-serif"
+};
+function applyFonts(head,body){
+ const heading=fontPairs[head]||fontPairs['Playfair Display'];
+ const text=fontPairs[body]||fontPairs['DM Sans'];
+ document.documentElement.style.setProperty('--heading-font',heading);
+ document.documentElement.style.setProperty('--body-font',text);
+ document.querySelectorAll('h1,h2,.brand,.about p,.contact-copy,.intro,.tile-caption').forEach(el=>el.style.fontFamily=heading);
+ document.body.style.fontFamily=text;
+ document.querySelectorAll('nav,.btn,.font-controls select').forEach(el=>el.style.fontFamily=text);
+}
+function restoreFonts(){
+ try{
+  const f=JSON.parse(localStorage.getItem('pratikPortfolioFonts')||'{}');
+  headingFontSelect.value=f.heading||'DM Serif Display';
+  bodyFontSelect.value=f.body||'Manrope';
+ }catch(e){}
+ applyFonts(headingFontSelect.value,bodyFontSelect.value);
+ if(!localStorage.getItem('pratikPortfolioFonts')){
+  localStorage.setItem('pratikPortfolioFonts',JSON.stringify({heading:headingFontSelect.value,body:bodyFontSelect.value}));
+ }
+}
+function saveFonts(){
+ const f={heading:headingFontSelect.value,body:bodyFontSelect.value};
+ try{localStorage.setItem('pratikPortfolioFonts',JSON.stringify(f));}catch(e){}
+ applyFonts(f.heading,f.body);
+}
+headingFontSelect.addEventListener('change',saveFonts);
+bodyFontSelect.addEventListener('change',saveFonts);
+
+// Text editing: edits are saved in this browser's local storage.
+const editableText = Array.from(document.querySelectorAll('[data-edit-key]'));
+const editTextBtn = document.getElementById('editTextBtn');
+const saveTextBtn = document.getElementById('saveTextBtn');
+const cancelTextBtn = document.getElementById('cancelTextBtn');
+let textEditSnapshot = {};
+function restoreSavedText(){
+ try{
+  const saved=JSON.parse(localStorage.getItem('pratikPortfolioText')||'{}');
+  editableText.forEach(el=>{
+   const key=el.dataset.editKey;
+   if(typeof saved[key]==='string')el.innerHTML=saved[key];
+  });
+ }catch(e){}
+}
+function startTextEditing(){
+ textEditSnapshot={};
+ editableText.forEach(el=>{
+  textEditSnapshot[el.dataset.editKey]=el.innerHTML;
+  el.contentEditable='true';
+  el.spellcheck=true;
+ });
+ document.body.classList.add('text-editing');
+ fontControls.hidden=false;
+ editTextBtn.hidden=true;saveTextBtn.hidden=false;cancelTextBtn.hidden=false;
+}
+function finishTextEditing(){
+ editableText.forEach(el=>{el.contentEditable='false';});
+ document.body.classList.remove('text-editing');
+ fontControls.hidden=true;
+ editTextBtn.hidden=false;saveTextBtn.hidden=true;cancelTextBtn.hidden=true;
+}
+editTextBtn.addEventListener('click',startTextEditing);
+saveTextBtn.addEventListener('click',()=>{
+ const saved={};
+ editableText.forEach(el=>saved[el.dataset.editKey]=el.innerHTML);
+ try{localStorage.setItem('pratikPortfolioText',JSON.stringify(saved));}
+ catch(e){alert('Could not save text in this browser.');return;}
+ finishTextEditing();
+});
+cancelTextBtn.addEventListener('click',()=>{
+ editableText.forEach(el=>el.innerHTML=textEditSnapshot[el.dataset.editKey]??el.innerHTML);
+ finishTextEditing();
+});
+restoreSavedText();
+restoreFonts();
+
+</script>
+</body></html>

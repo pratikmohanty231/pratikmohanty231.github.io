@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "photos": [
+    {
+      "id": "photo-1",
+      "name": "Photograph 01",
+      "src": "images/photo-01.jpeg",
+      "format": "jpeg"
+    },
+    {
+      "id": "photo-2",
+      "name": "Photograph 02",
+      "src": "images/photo-02.jpeg",
+      "format": "jpeg"
+    },
+    {
+      "id": "photo-3",
+      "name": "Photograph 03",
+      "src": "images/photo-03.jpeg",
+      "format": "jpeg"
+    },
+    {
+      "id": "photo-4",
+      "name": "Photograph 04",
+      "src": "images/photo-04.jpeg",
+      "format": "jpeg"
+    },
+    {
+      "id": "photo-5",
+      "name": "Photograph 05",
+      "src": "images/photo-05.jpeg",
+      "format": "jpeg"
+    },
+    {
+      "id": "photo-6",
+      "name": "Photograph 06",
+      "src": "images/photo-06.jpeg",
+      "format": "jpeg"
+    },
+    {
+      "id": "photo-7",
+      "name": "Photograph 07",
+      "src": "images/photo-07.jpeg",
+      "format": "jpeg"
+    },
+    {
+      "id": "photo-8",
+      "name": "Photograph 08",
+      "src": "images/photo-08.jpeg",
+      "format": "jpeg"
+    },
+    {
+      "id": "photo-9",
+      "name": "Photograph 09",
+      "src": "images/photo-09.jpeg",
+      "format": "jpeg"
+    },
+    {
+      "id": "photo-10",
+      "name": "Photograph 10",
+      "src": "images/photo-10.jpeg",
+      "format": "jpeg"
+    }
+  ]
+}
