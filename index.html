@@ -547,6 +547,8 @@ body.admin #gallery > *{grid-column:auto !important;grid-row:auto !important;mar
 .adm-bar select{width:100%;background:#222;color:#fff;border:1px solid #777;padding:6px}
 /* Discourage saving photos (visitors only) */
 body:not(.admin) img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.more-btn{display:block;margin:28px auto;padding:13px 28px;cursor:pointer}
+.more-btn[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -718,11 +720,20 @@ function render(){
 // Rows of equal height that always span the full width.
 // A landscape photo counts as 2 slots, a portrait as 1.
 const slotsPerRow=()=>window.innerWidth>760?4:2;
-function layoutGallery(){
- if(isAdmin)return;
- const found=Array.from(gallery.querySelectorAll('.tile'));
- if(found.length&&!gallery.querySelector('.gallery-row'))galleryTiles=found;
- const max=slotsPerRow(), queue=[...galleryTiles], rows=[];
+const PAGE=15, MORE=9;
+let shown=PAGE, onScreen=0;
+const moreButton=document.createElement('button');
+moreButton.type='button';moreButton.className='btn more-btn';moreButton.hidden=true;
+gallery.after(moreButton);
+moreButton.onclick=()=>{
+ const less=onScreen>=galleryTiles.length;
+ if(less){shown=PAGE;galleryTiles.slice(PAGE).forEach(t=>t.classList.remove('is-visible'))}else shown+=MORE;
+ layoutGallery();observeGalleryTiles();
+ if(less)gallery.scrollIntoView({behavior:'smooth'});
+};
+// Each batch of 15 is packed on its own, so photos already on screen never move.
+function packRows(tiles){
+ const max=slotsPerRow(), queue=[...tiles], rows=[];
  const slots=t=>ratios.get(t)>1?2:1;
  while(queue.length){
   const row=[];let used=0;
@@ -733,11 +744,29 @@ function layoutGallery(){
  }
  // A short last row would be oversized, so join it to the row above.
  if(rows.length>1&&rows[rows.length-1].used<=max/2){const last=rows.pop();rows[rows.length-1].row.push(...last.row)}
+ return rows;
+}
+function layoutGallery(){
+ if(isAdmin){moreButton.hidden=true;return}
+ const found=Array.from(gallery.querySelectorAll('.tile'));
+ if(found.length&&!gallery.querySelector('.gallery-row'))galleryTiles=found;
+ const rows=[];
+ onScreen=0;
+ while(onScreen<Math.min(shown,galleryTiles.length)){
+  // The first batch is 15 photos, then 9 per press. A landscape counts as one of them.
+  const end=Math.min(galleryTiles.length,onScreen+(onScreen?MORE:PAGE));
+  const batch=galleryTiles.slice(onScreen,end);
+  // One or two photos alone would be huge, so they share the row above.
+  if(rows.length&&batch.length<3)rows[rows.length-1].row.push(...batch);else rows.push(...packRows(batch));
+  onScreen=end;
+ }
  gallery.replaceChildren(...rows.map(({row})=>{
   const el=document.createElement('div');el.className='gallery-row';
-  row.forEach((t,n)=>{t.style.setProperty('--delay',(n%4)*180+'ms');const r=ratios.get(t);t.style.flexGrow=r*100;t.style.aspectRatio=r;el.append(t)});
+  row.forEach((t,n)=>{const r=ratios.get(t);t.style.setProperty('--delay',(n%4)*180+'ms');t.style.flexGrow=r*100;t.style.aspectRatio=r;el.append(t)});
   return el;
  }));
+ moreButton.hidden=galleryTiles.length<=PAGE;
+ moreButton.textContent=onScreen>=galleryTiles.length?'Show less ▴':'Show more ▾';
 }
 let lastSlots=slotsPerRow();
 window.addEventListener('resize',()=>{if(slotsPerRow()!==lastSlots){lastSlots=slotsPerRow();if(photos.length)layoutGallery()}});
